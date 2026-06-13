@@ -1,0 +1,39 @@
+module testbench;
+  reg [3:0] test_req;
+  wire[1:0]test_code;
+  wire test_valid;
+  
+  priority_encoder_2bit DUT(.req(test_req), .code(test_code), .valid(test_valid)
+                           );
+  initial
+    
+    begin
+      test_req =4'b0000;
+      #10;
+      if(test_valid ==1'b0)begin
+        $display("SUCCESS:test_valid(%b) is not equals to test_req(%b)",test_valid,test_req);
+      end else begin
+        $display("FAIL:test_valid(%b) is equals to test_req(%b)",test_valid,test_req);
+      end
+      
+      {test_req[3],test_req[2],test_req[1]} = {1'b1,1'b1,1'b1};
+      #20;
+      
+      if(test_code ==2'b11)begin
+        $display("SUCCESS:test_code(%b) is equals to test_req[3](%b)",test_code,test_req[3]);
+      end else begin
+        $display("FAIL:test_code(%b) is not equals to test_req[3](%b)",test_code,test_req[3]);
+      end
+      
+  test_req =4'b0011;
+  #21;
+
+  if(test_code ==2'b10)begin
+    $display("SUCCESS:test_code(%b) is equals to test_req[2](%b)",test_code,test_req[2]);
+  end else begin
+    $display("FAIL:test_code(%b) is not equals to test_req[2](%b)",test_code,test_req[2]);
+  end
+      $finish;
+    end
+  
+endmodule
